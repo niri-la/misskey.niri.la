@@ -45,7 +45,14 @@
 - Fix: プレリリース版を `latest` タグでpublishしないように
   - 今後プレリリース版は `next` タグで公開されます。 `npm install misskey-js@next`
 
-## 2026.12.0
+## 2026.12.0-kinel.2
+
+### Server
+- Fix: セキュリティに関する修正
+
+## 2026.12.0-kinel.1
+
+## 2026.12.0 (merged to 2026.12.0-kinel.1)
 
 ### Note
 - Redisとの接続ライブラリを ioredis v6 に更新しました。Redisとの接続には従来どおり RESP2 が使用されます。RESP3 を使用する場合は、設定ファイルの `redis` などの項目に `protocol: 3` を指定してください。
