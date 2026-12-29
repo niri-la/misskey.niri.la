@@ -2131,7 +2131,7 @@ declare module '../api.js' {
     /**
      * No description provided.
      * 
-     * **Credential required**: *Yes* / **Permission**: *read:drive*
+     * **Credential required**: *Yes* / **Permission**: *read:chat*
      */
     request<E extends 'drive/files/attached-chat-messages', P extends Endpoints[E]['req']>(
       endpoint: E,
@@ -2162,7 +2162,7 @@ declare module '../api.js' {
     ): Promise<SwitchCaseResponseType<E, P>>;
 
     /**
-     * Upload a new drive file.
+     * Upload a new drive file. Send a Bearer token in the Authorization header or place the `i` field before the `file` part.
      * 
      * **Credential required**: *Yes* / **Permission**: *write:drive*
      */
@@ -2321,17 +2321,6 @@ declare module '../api.js' {
      * **Credential required**: *Yes* / **Permission**: *read:drive*
      */
     request<E extends 'drive/stream', P extends Endpoints[E]['req']>(
-      endpoint: E,
-      params: P,
-      credential?: string | null,
-    ): Promise<SwitchCaseResponseType<E, P>>;
-
-    /**
-     * No description provided.
-     * 
-     * **Credential required**: *No*
-     */
-    request<E extends 'email-address/available', P extends Endpoints[E]['req']>(
       endpoint: E,
       params: P,
       credential?: string | null,
@@ -3749,7 +3738,7 @@ declare module '../api.js' {
     /**
      * No description provided.
      * 
-     * **Credential required**: *Yes* / **Permission**: *write:account*
+     * **Credential required**: *Yes* / **Permission**: *write:notes*
      */
     request<E extends 'notes/drafts/create', P extends Endpoints[E]['req']>(
       endpoint: E,
@@ -3760,7 +3749,7 @@ declare module '../api.js' {
     /**
      * No description provided.
      * 
-     * **Credential required**: *Yes* / **Permission**: *write:account*
+     * **Credential required**: *Yes* / **Permission**: *write:notes*
      */
     request<E extends 'notes/drafts/delete', P extends Endpoints[E]['req']>(
       endpoint: E,
@@ -3782,7 +3771,7 @@ declare module '../api.js' {
     /**
      * No description provided.
      * 
-     * **Credential required**: *Yes* / **Permission**: *write:account*
+     * **Credential required**: *Yes* / **Permission**: *write:notes*
      */
     request<E extends 'notes/drafts/update', P extends Endpoints[E]['req']>(
       endpoint: E,

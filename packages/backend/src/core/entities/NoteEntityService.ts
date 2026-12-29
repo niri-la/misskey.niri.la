@@ -26,6 +26,12 @@ import type { UserEntityService } from './UserEntityService.js';
 import type { DriveFileEntityService } from './DriveFileEntityService.js';
 import { SystemAccountService } from '@/core/SystemAccountService.js';
 
+/**
+ * renote 先を detail: true で pack する深さの上限
+ * (リノート → そのリノート先の引用 → 引用先 までを表示に必要な範囲とする)
+ */
+const MAX_RENOTE_DETAIL_DEPTH = 2;
+
 // is-renote.tsとよしなにリンク
 function isPureRenote(note: MiNote): note is MiNote & { renoteId: MiNote['id']; renote: MiNote } {
 	return (
@@ -65,6 +71,7 @@ type PackSingleOptions = {
 	detail?: boolean;
 	skipHide?: boolean;
 	withReactionAndUserPairCache?: boolean;
+	_depth_?: number;
 	_hint_?: {
 		bufferedReactions: Map<MiNote['id'], { deltas: Record<string, number>; pairs: ([MiUser['id'], string])[] }> | null;
 		myReactions: Map<MiNote['id'], string | null>;
@@ -416,6 +423,7 @@ export class NoteEntityService implements OnModuleInit {
 		}, options);
 
 		const meId = me ? me.id : null;
+		const depth = opts._depth_ ?? 0;
 		let note: MiNote;
 		if (typeof src === 'object') {
 			note = src;
@@ -424,7 +432,7 @@ export class NoteEntityService implements OnModuleInit {
 				note = await this.noteLoader.load(src);
 			} catch (err) {
 				if (err instanceof EntityNotFoundError) {
-					return this.packDeletedNote(src);
+					return this.packDeletedNote(src, undefined, { _depth_: depth });
 				}
 				throw err;
 			}
@@ -506,9 +514,11 @@ export class NoteEntityService implements OnModuleInit {
 				})) : undefined,
 
 				renote: note.renoteId ? nullIfEntityNotFound(this.pack(note.renote ?? note.renoteId, me, {
-					detail: true,
+					// renote 先を詳細に含めるのは一定の深さまでとする
+					detail: depth < MAX_RENOTE_DETAIL_DEPTH,
 					skipHide: opts.skipHide,
 					withReactionAndUserPairCache: opts.withReactionAndUserPairCache,
+					_depth_: depth + 1,
 					_hint_: options?._hint_,
 				})) : undefined,
 
@@ -544,6 +554,7 @@ export class NoteEntityService implements OnModuleInit {
 			withReactionAndUserPairCache: false,
 		}, options);
 
+		const depth = opts._depth_ ?? 0;
 		const deletedNote = typeof srcId === 'object' ? srcId : await this.deletedNotesRepository.findOneOrFail({
 			where: {
 				id: srcId,
@@ -610,9 +621,10 @@ export class NoteEntityService implements OnModuleInit {
 				}) : undefined,
 
 				renote: deletedNote.renoteId ? this.pack(deletedNote.renote ?? deletedNote.renoteId, me, {
-					detail: true,
+					detail: depth < MAX_RENOTE_DETAIL_DEPTH,
 					skipHide: opts.skipHide,
 					withReactionAndUserPairCache: opts.withReactionAndUserPairCache,
+					_depth_: depth + 1,
 					_hint_: options?._hint_,
 				}) : undefined,
 
