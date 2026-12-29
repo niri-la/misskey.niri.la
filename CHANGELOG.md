@@ -1,4 +1,6 @@
-## 2026.12.1
+## 2026.12.1-kinel.1
+
+## 2026.12.1 (merged to 2026.12.1-kinel.1)
 
 ### Note
 - ファイルアップロードAPI（`drive/files/create`）で認証トークンをフォームで送る場合は、`i` を `file` より前に送信してください。`Authorization` ヘッダーを使った Bearer 認証に変更はありません。
